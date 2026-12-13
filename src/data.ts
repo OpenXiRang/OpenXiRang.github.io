@@ -5,20 +5,36 @@ export interface Shelf {
 }
 
 export const shelves: Shelf[] = [
-  { key: 'ip', name: 'IP & Fabrics', note: 'Peripherals, interconnects, and 55nm macro views: uart, gpio, spi, i2c, i3c, dma, aclint, aplic, mbox, usb2, usb3, typec, pcie, amba, tilelink, wishbone, noc, and pdk.' },
-  { key: 'core', name: 'Cores', note: 'First-party rvcore (with rvdbg and rvfi) plus picorv32, serv, hazard3, kianriscv, cores-veer-el2, ibex, cv32e40p, cva6, ao486, open-la500, nop-plus, vortex, and tiny-gpu.' },
-  { key: 'kit', name: 'SoCs & Chips', note: 'Reference assemblies (soc-mcu, soc-mpu, soc-smp, soc-amp, soc-switch) and tape-out designs (to2610-kvc, to2610-amp, to2610-smp, to2610-smt, to2610-noc, to2610-router, to2610-switch, to2610-npu, to2610-gpu, to2610-soc).' },
-  { key: 'sw', name: 'Software & Verification', note: 'Generated register headers, SystemRDL/IP-XACT exports, device trees, U-Boot, and Linux verification pipelines.' },
+  {
+    key: 'waist',
+    name: 'Contracts, Primitives & Fabrics',
+    note: 'Frozen L1 waist xrabi (ChanABI, BusABI, TechABI, SocketABI), L2 primitives (xrmath, xrchan, xrtrust, xrphy), L3a buses (amba, tilelink, wishbone, obi, avalon, ucie), and L3b fabrics (xbar, bridge, busprobe, noc).',
+  },
+  {
+    key: 'ip',
+    name: 'Twelve L4 IP Domains',
+    note: 'Bus- and PDK-neutral domain workspaces: ipaccel, ipcoh, ipmem, ipirq, ipdebug, ipsec, ipsys, ipserial, iptimer, ipstorage, ipnet, and ipmedia.',
+  },
+  {
+    key: 'core',
+    name: 'Cores & Accelerators',
+    note: '26 independent CoreSocket (Tier-M/A/S) and AccelSocket repos: rvcore, hazard3, kianv, ibex, cv32e40p, cva6, xiangshan, aacore, lacore, micore, xxcore, la500, nopp, picorv32, serv, veer, ao486, croc, tinyqv, vortex, miaow, verigpu, tiny-gpu, ne16, whisper, and yolo26n.',
+  },
+  {
+    key: 'target',
+    name: 'Targets, Examples & Verification',
+    note: 'Five decoupled X-Target providers (pdkics55, pdksky130, pdkihp130, fpgatarget, simbehav), L6 examples (soc/* and to2610/*), and X-Verify (unbounded k-induction, yosys mutate, difftest, and OS/RTOS matrices).',
+  },
 ];
 
 export const manifest: string[] = [
   'name: gpio',
+  'spec: "2.0"',
+  'layer: L4',
+  'deps: { xrabi: ^0.1, xrmath: ^0.1 }',
+  'dev_deps: { amba: ^0.1 }',
   'params:',
-  '  numPins:  { values: [8, 16, 32], default: 32 }',
-  'features:',
-  '  irq:      { default: true }',
+  '  numPins: { values: [8, 16, 32], default: 32 }',
   'contract:',
-  '  ctrl:     { shape: flat, aw: 8, dw: 32 }',
-  'emit:',
-  '  ctrl:     regs',
+  '  ctrl:    { shape: flat, aw: 8, dw: 32 }',
 ];

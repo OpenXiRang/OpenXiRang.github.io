@@ -43,7 +43,7 @@ export default function App() {
       </section>
 
       <footer className="foot">
-        <a href="https://github.com/Tape-Out">Source on GitHub</a>
+        <a href="https://github.com/OpenXiRang">Source on GitHub</a>
       </footer>
     </main>
   );
