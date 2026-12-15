@@ -18,7 +18,7 @@ export const shelves: Shelf[] = [
   {
     key: 'core',
     name: 'Cores & Accelerators',
-    note: '26 independent CoreSocket (Tier-M/A/S) and AccelSocket repos: rvcore, hazard3, kianv, ibex, cv32e40p, cva6, xiangshan, aacore, lacore, mpcore, xxcore, la500, nopp, picorv32, serv, veer, ao486, croc, tinyqv, vortex, miaow, verigpu, tiny-gpu, ne16, whisper, and yolo26n.',
+    note: '25 independent CoreSocket (Tier-M/A/S) and AccelSocket repos: rvcore, hazard3, kianv, ibex, cv32e40p, cva6, xiangshan, aacore, lacore, mpcore, xxcore, la500, nopp, picorv32, serv, veer, ao486, croc, tinyqv, vortex, verigpu, tiny-gpu, ne16, whisper, and yolo26n.',
   },
   {
     key: 'target',
